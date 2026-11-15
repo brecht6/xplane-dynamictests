@@ -1,0 +1,17 @@
+[project]
+name = "xplane-dynamictests"
+version = "0.1.0"
+description = "run dynamic tests in x-plane 11 "
+readme = "README.md"
+authors = [
+    { name = "Brecht Hosten", email = "brechthosten14@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+xplane-dynamictests = "xplane_dynamictests:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

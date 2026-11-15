@@ -1,0 +1,40 @@
+# pause the sim
+dref set sim/time/sim_speed 0
+
+# position (above demo area)
+move lle 47.4502 -122.3088 600
+
+# weather (clear, no wind)
+dref set sim/weather/wind_speed_kt[0] 0
+dref set sim/weather/wind_speed_kt[1] 0
+dref set sim/weather/wind_speed_kt[2] 0
+dref set sim/weather/wind_turbulence_percent 0
+
+# third person
+command sim/view/chase 1
+
+# set orientation
+dref set sim/flightmodel/position/q[0] 1
+dref set sim/flightmodel/position/q[1] 0
+dref set sim/flightmodel/position/q[2] 0
+dref set sim/flightmodel/position/q[3] 0
+dref set sim/flightmodel/position/P 0
+dref set sim/flightmodel/position/Q 0
+dref set sim/flightmodel/position/R 0
+
+# set the speed
+dref set sim/flightmodel/position/local_vx 0
+dref set sim/flightmodel/position/local_vy 0
+dref set sim/flightmodel/position/local_vz -55
+
+# engine
+dref set sim/cockpit2/engine/actuators/throttle_ratio_all 1
+dref set sim/flightmodel/engine/ENGN_running[0] 1
+
+wait 1
+
+# start the physics again
+dref set sim/time/sim_speed 1
+
+# let the plane stabilize first
+wait 10
