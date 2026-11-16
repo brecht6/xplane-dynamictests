@@ -1,0 +1,2 @@
+# implemented with FlyWithLua
+dref set sim/test/test_float 1

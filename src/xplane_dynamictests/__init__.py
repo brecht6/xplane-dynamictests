@@ -8,10 +8,10 @@ from .script_builder import ScriptBuilder
 
 TESTS = {
     "Short-Period": "short-period.txt",
-    "Phugoid": "todo",
+    "Phugoid": "phugoid.txt",
     "Dutch-Roll": "dutch-roll.txt",
     "Roll-Subsidence": "roll-subsidence.txt",
-    "Spiral-Mode": "todo",
+    "Spiral-Mode": "spiral.txt",
 }
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "xp-scripts"
@@ -93,4 +93,4 @@ def main() -> None:
     if start is None:
         raise RuntimeError(f"No usable log data found in {data_path}")
 
-    create_plots("\n".join(lines[start:]))
+    create_plots(args.test, "\n".join(lines[start:]))

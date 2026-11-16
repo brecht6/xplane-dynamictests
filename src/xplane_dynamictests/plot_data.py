@@ -5,23 +5,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import io
 
-def create_plots(xplane_logs: str):
-    df = pd.read_csv(io.StringIO(xplane_logs), sep=r"\s*\|\s*", skipinitialspace=True, engine='python')
-    df = df.loc[:, ~df.columns.str.startswith("Unnamed")]   # lege laatste kolom weg
-
-    # 3d plot van vliegtraject
-    trajectplot(df)
-    
-    # plot the pitch
-    pitchrate_plot(df)
-
-    # plots for the dutchroll
-    dutchroll_plot(df)
-
-    plot_roll_rate(df)
-    # todo: add more plots
-
-
 # plots were implemented with help from AI
 
 def trajectplot(df: pd.DataFrame):
@@ -142,3 +125,22 @@ def plot_roll_rate(df: pd.DataFrame, window_s: float = 6.0, start_thresh: float 
     
     plt.tight_layout()
     plt.show()
+
+# todo: add more plots
+TEST_PLOTS = {
+    "Short-Period": [trajectplot, pitchrate_plot],
+    "Phugoid": [trajectplot],
+    "Dutch-Roll": [trajectplot, dutchroll_plot],
+    "Roll-Subsidence": [trajectplot, plot_roll_rate],
+    "Spiral-Mode": [trajectplot],
+}
+
+def create_plots(test: str, xplane_logs: str):
+    df = pd.read_csv(io.StringIO(xplane_logs), sep=r"\s*\|\s*", skipinitialspace=True, engine='python')
+    df = df.loc[:, ~df.columns.str.startswith("Unnamed")]   # lege laatste kolom weg
+
+    plots = TEST_PLOTS[test]
+
+    # nodige plots uitvoeren
+    for plot in plots:
+        plot(df)
