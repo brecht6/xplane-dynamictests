@@ -25,7 +25,7 @@ dref set sim/flightmodel/position/R 0
 # set the speed
 dref set sim/flightmodel/position/local_vx 0
 dref set sim/flightmodel/position/local_vy 0
-dref set sim/flightmodel/position/local_vz -55
+dref set sim/flightmodel/position/local_vz -60
 
 # engine
 dref set sim/cockpit2/engine/actuators/throttle_ratio_all 1

@@ -83,5 +83,14 @@ def main() -> None:
     cmd = [str(args.xp_path), "--disable_networking", f"--script={str(sb.get_script_file())}"]
     subprocess.run(cmd, cwd=args.xp_path.parent)
 
-    with open(args.xp_path.parent / "Data.txt", "r", encoding="UTF-8") as data:
-        create_plots(data.read()) # data log start echt op regel 4 om een of andere reden
+    data_path = args.xp_path.parent / "Data.txt"
+    with open(data_path, "r", encoding="UTF-8") as data:
+        lines = data.read().splitlines()
+
+    # X-Plane writes a stale pre-flight sample before the real log, separated by
+    # a second header row. Parse from the last header onwards and drop the rest.
+    start = max((i for i, l in enumerate(lines) if l.lstrip().startswith("_real,_time")), default=None)
+    if start is None:
+        raise RuntimeError(f"No usable log data found in {data_path}")
+
+    create_plots("\n".join(lines[start:]))
