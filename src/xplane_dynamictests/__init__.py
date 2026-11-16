@@ -2,6 +2,8 @@ import sys
 import argparse
 from pathlib import Path
 import subprocess
+
+from .plot_data import create_plots
 from .script_builder import ScriptBuilder
 
 TESTS = {
@@ -81,14 +83,5 @@ def main() -> None:
     cmd = [str(args.xp_path), "--disable_networking", f"--script={str(sb.get_script_file())}"]
     subprocess.run(cmd, cwd=args.xp_path.parent)
 
-
-    # todo: parse the logged data.txt
     with open(args.xp_path.parent / "Data.txt", "r", encoding="UTF-8") as data:
-        print("\n".join(data.readlines()[4:])) # data log start echt op regel 4 om een of andere reden
-    
-
-
-
-
-
-    
+        create_plots(data.read()) # data log start echt op regel 4 om een of andere reden
