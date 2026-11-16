@@ -7,8 +7,8 @@ from .script_builder import ScriptBuilder
 TESTS = {
     "Short-Period": "short-period.txt",
     "Phugoid": "todo",
-    "Dutch-Roll": "todo",
-    "Roll-Subsidence": "todo",
+    "Dutch-Roll": "dutch-roll.txt",
+    "Roll-Subsidence": "roll-subsidence.txt",
     "Spiral-Mode": "todo",
 }
 

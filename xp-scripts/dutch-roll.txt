@@ -1,0 +1,15 @@
+dref set sim/joystick/yoke_heading_ratio -0.15
+wait 0.05
+dref set sim/joystick/yoke_heading_ratio -0.30
+wait 0.40
+dref set sim/joystick/yoke_heading_ratio -0.15
+wait 0.05
+dref set sim/joystick/yoke_heading_ratio 0.0
+wait 0.05
+dref set sim/joystick/yoke_heading_ratio 0.15
+wait 0.05
+dref set sim/joystick/yoke_heading_ratio 0.30
+wait 0.40
+dref set sim/joystick/yoke_heading_ratio 0.15
+wait 0.05
+dref set sim/joystick/yoke_heading_ratio 0.0
