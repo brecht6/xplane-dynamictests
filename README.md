@@ -34,6 +34,8 @@ locations. To use a different install, pass the executable path:
 uv run xplane-dynamictests --xp-path "/path/to/X-Plane 11/X-Plane-x86_64" --test Phugoid
 ```
 
+You'll probably need to change the `xp-scripts/start-cruising.txt` script such that the plane you're testing is cruising correctly at the start of the test.
+
 ## Tests
 
 - `Short-Period` — short pitch-oscillation
