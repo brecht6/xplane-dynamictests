@@ -36,7 +36,7 @@ dref set sim/flightmodel/engine/ENGN_running[1] 1
 dref set sim/cockpit2/engine/actuators/throttle_ratio_all 0.15
 
 # nose-up trim needed to balance this airframe
-dref set sim/cockpit2/controls/elevator_trim 0.55
+dref set sim/cockpit2/controls/elevator_trim 0.68
 
 wait 1
 
