@@ -2,7 +2,7 @@
 dref set sim/time/sim_speed 0
 
 # position (above demo area)
-move lle 47.4502 -122.3088 600
+move lle 47.4502 -122.3088 400
 
 # weather (clear, no wind)
 dref set sim/weather/wind_speed_kt[0] 0
@@ -13,6 +13,9 @@ dref set sim/weather/wind_turbulence_percent 0
 # third person
 command sim/view/chase 1
 
+# set water weight to 4kg
+dref set sim/flightmodel/weight/m_jettison 4
+
 # set orientation
 dref set sim/flightmodel/position/q[0] 1
 dref set sim/flightmodel/position/q[1] 0
@@ -22,14 +25,18 @@ dref set sim/flightmodel/position/P 0
 dref set sim/flightmodel/position/Q 0
 dref set sim/flightmodel/position/R 0
 
-# set the speed
+# set the speed: 29 m/s = 65 mph, the speed at which the aircraft stabilizes
 dref set sim/flightmodel/position/local_vx 0
 dref set sim/flightmodel/position/local_vy 0
-dref set sim/flightmodel/position/local_vz -60
+dref set sim/flightmodel/position/local_vz -29
 
 # engine
-dref set sim/cockpit2/engine/actuators/throttle_ratio_all 1
 dref set sim/flightmodel/engine/ENGN_running[0] 1
+dref set sim/flightmodel/engine/ENGN_running[1] 1
+dref set sim/cockpit2/engine/actuators/throttle_ratio_all 0.15
+
+# nose-up trim needed to balance this airframe
+dref set sim/cockpit2/controls/elevator_trim 0.55
 
 wait 1
 
